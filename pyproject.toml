@@ -227,10 +227,10 @@ dev = [
   "pygithub",
   "pytest",
   "python-build",
-  "ruff",
+  "ruff >=0.17.6",
   "tqdm",
-  "ty >=0.0.90",
-  "uv",
+  "ty >=1.0.0",
+  "uv >=0.13.10",
   "virtualenv >=21.14.13",
   'cypari2 >=2.2.1, !=2.2.7, !=2.2.8; sys_platform != "win32"', # Duplicate build-system requirement to fix editable installs with uv
   'cysignals >=1.12.1', # Duplicate build-system requirement to fix editable installs with uv
