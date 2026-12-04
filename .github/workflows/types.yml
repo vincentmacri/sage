@@ -9,7 +9,7 @@ env:
 jobs:
   types:
     name: Type check
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -26,8 +26,9 @@ jobs:
       # No need to build sagelib; we only need the libraries that sagelib imports
       - name: Install development dependencies
         run: |
+          sudo apt-get update
+          sudo apt-get install -y libpari-dev
           uv sync --frozen --inexact --no-install-workspace -v
-
 
       - name: Static code check with ty
         run: uv run ty check --output-format=github
