@@ -258,6 +258,8 @@ lint = ["flake8-rst-docstrings", "pycodestyle", "relint", "ruff"]
 test = ["coverage", "pytest"]
 
 [tool.ty]
+baseline = "ty-baseline.json"
+
 [tool.ty.rules]
 # Existing failures
 # TODO: Fix those, and then remove the "ignore" rules below.
