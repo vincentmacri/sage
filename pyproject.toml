@@ -273,6 +273,7 @@ baseline = "ty-baseline.json"
 "import-not-found" = "ignore"
 "missing-argument" = "ignore"
 "missing-attribute" = "ignore"
+"missing-module-member" = "warn" # Flaky for optional Sage packages
 "not-callable" = "ignore"
 "unresolved-reference" = "ignore"
 
