@@ -7,6 +7,9 @@ from sage.structure.element import FieldElement
 from sage.rings.integer import Integer
 
 class Rational(FieldElement):
+
+    def __init__(self, x=None, base: int=0): ...
+
     def absolute_norm(self) -> Rational: ...
 
     def as_integer_ratio(self) -> tuple[int, int]: ...
