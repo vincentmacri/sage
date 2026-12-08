@@ -4,3 +4,4 @@
 *.{cmd,[cC][mM][dD]} text eol=crlf
 *.{bat,[bB][aA][tT]} text eol=crlf
 *.diff_bin binary
+/ty-baseline.json linguist-generated=true
