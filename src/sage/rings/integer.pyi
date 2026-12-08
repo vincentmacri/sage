@@ -13,6 +13,9 @@ from sage.structure.factorization import Factorization
 class Integer(EuclideanDomainElement):
     value: __mpz_struct[1]
 
+    def __init__(self, x=None, base=0) -> None:
+        ...
+
     def set_from_mpz(self, value: mpz_t) -> None:
         ...
 
