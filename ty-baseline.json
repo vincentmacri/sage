@@ -7370,12 +7370,6 @@
       },
       {
         "rule": "unknown-argument",
-        "startColumn": 50,
-        "endColumn": 63,
-        "lineCount": 1
-      },
-      {
-        "rule": "unknown-argument",
         "startColumn": 30,
         "endColumn": 47,
         "lineCount": 1
@@ -13510,12 +13504,6 @@
       }
     ],
     "src/sage/combinat/recognizable_series.py": [
-      {
-        "rule": "unknown-argument",
-        "startColumn": 25,
-        "endColumn": 38,
-        "lineCount": 1
-      },
       {
         "rule": "missing-module-member",
         "startColumn": 44,
@@ -23071,18 +23059,6 @@
         "lineCount": 1
       },
       {
-        "rule": "unknown-argument",
-        "startColumn": 35,
-        "endColumn": 48,
-        "lineCount": 1
-      },
-      {
-        "rule": "unknown-argument",
-        "startColumn": 35,
-        "endColumn": 48,
-        "lineCount": 1
-      },
-      {
         "rule": "missing-module-member",
         "startColumn": 48,
         "endColumn": 54,
@@ -23129,12 +23105,6 @@
     ],
     "src/sage/geometry/polyhedron/backend_polymake.py": [
       {
-        "rule": "unknown-argument",
-        "startColumn": 35,
-        "endColumn": 48,
-        "lineCount": 1
-      },
-      {
         "rule": "missing-module-member",
         "startColumn": 48,
         "endColumn": 54,
@@ -23154,12 +23124,6 @@
       }
     ],
     "src/sage/geometry/polyhedron/backend_ppl.py": [
-      {
-        "rule": "unknown-argument",
-        "startColumn": 35,
-        "endColumn": 48,
-        "lineCount": 1
-      },
       {
         "rule": "unsupported-operator",
         "startColumn": 47,
@@ -23182,12 +23146,6 @@
       }
     ],
     "src/sage/geometry/polyhedron/base0.py": [
-      {
-        "rule": "unknown-argument",
-        "startColumn": 31,
-        "endColumn": 44,
-        "lineCount": 1
-      },
       {
         "rule": "invalid-assignment",
         "startColumn": 16,
@@ -24058,12 +24016,6 @@
       }
     ],
     "src/sage/geometry/triangulation/element.py": [
-      {
-        "rule": "unknown-argument",
-        "startColumn": 31,
-        "endColumn": 44,
-        "lineCount": 1
-      },
       {
         "rule": "invalid-assignment",
         "startColumn": 16,
@@ -26847,12 +26799,6 @@
     ],
     "src/sage/groups/misc_gps/argument_groups.py": [
       {
-        "rule": "unknown-argument",
-        "startColumn": 25,
-        "endColumn": 38,
-        "lineCount": 1
-      },
-      {
         "rule": "missing-module-member",
         "startColumn": 39,
         "endColumn": 41,
@@ -26886,14 +26832,6 @@
         "rule": "incompatible-method-override",
         "startColumn": 8,
         "endColumn": 41,
-        "lineCount": 1
-      }
-    ],
-    "src/sage/groups/misc_gps/imaginary_groups.py": [
-      {
-        "rule": "unknown-argument",
-        "startColumn": 25,
-        "endColumn": 38,
         "lineCount": 1
       }
     ],
@@ -29320,12 +29258,6 @@
       }
     ],
     "src/sage/manifolds/differentiable/de_rham_cohomology.py": [
-      {
-        "rule": "unknown-argument",
-        "startColumn": 25,
-        "endColumn": 38,
-        "lineCount": 1
-      },
       {
         "rule": "unknown-argument",
         "startColumn": 30,
@@ -36727,12 +36659,6 @@
         "startColumn": 36,
         "endColumn": 39,
         "lineCount": 1
-      },
-      {
-        "rule": "unknown-argument",
-        "startColumn": 25,
-        "endColumn": 38,
-        "lineCount": 1
       }
     ],
     "src/sage/quadratic_forms/extras.py": [
@@ -38071,12 +37997,6 @@
     ],
     "src/sage/rings/asymptotic/asymptotic_ring.py": [
       {
-        "rule": "unknown-argument",
-        "startColumn": 25,
-        "endColumn": 38,
-        "lineCount": 1
-      },
-      {
         "rule": "missing-module-member",
         "startColumn": 43,
         "endColumn": 59,
@@ -38327,12 +38247,6 @@
         "lineCount": 1
       },
       {
-        "rule": "unknown-argument",
-        "startColumn": 25,
-        "endColumn": 38,
-        "lineCount": 1
-      },
-      {
         "rule": "missing-module-member",
         "startColumn": 58,
         "endColumn": 75,
@@ -38458,12 +38372,6 @@
       }
     ],
     "src/sage/rings/asymptotic/term_monoid.py": [
-      {
-        "rule": "unknown-argument",
-        "startColumn": 25,
-        "endColumn": 38,
-        "lineCount": 1
-      },
       {
         "rule": "missing-module-member",
         "startColumn": 43,
