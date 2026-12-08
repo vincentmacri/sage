@@ -270,7 +270,7 @@ baseline = "ty-baseline.json"
 "missing-attribute" = "ignore"
 "missing-module-member" = "warn" # Flaky for optional Sage packages
 "not-callable" = "ignore"
-"too-many-positional-arguments" = "ignore" # ty is confused by our metaclasses
+"too-many-positional-arguments" = "ignore" # Lots of missing/inaccurate .pyi files on core classes
 "unresolved-reference" = "ignore"
 
 [tool.ruff]
