@@ -28,6 +28,25 @@ jobs:
           sudo apt-get install autoconf automake gh git gpgconf liblzma-dev libpython3-dev libtool openssh-client python3 python3-setuptools python3-venv xz-utils
 
       - name: Build wheels
+        env:
+          CIBW_BEFORE_ALL_LINUX: |
+            if command -v dnf >/dev/null 2>&1; then
+              dnf install -y epel-release
+              dnf config-manager --set-enabled powertools 2>/dev/null || dnf config-manager --set-enabled crb 2>/dev/null || true
+              dnf makecache
+              for package in boost-devel cmake ecm-devel ecl ecl-devel fflas-ffpack-devel flint-devel gap-devel gcc-c++ gcc-gfortran givaro-devel glpk-devel gmp-devel gsl-devel libatomic_ops-devel libcurl-devel libffi-devel libmpc-devel libpng-devel linbox-devel lrcalc-devel m4ri-devel m4rie-devel mpfr-devel ntl-devel openblas-devel openssl-devel pari-devel pkgconf-pkg-config ppl-devel primesieve-devel qhull-devel readline-devel singular-devel suitesparse-devel symmetrica-devel zlib-devel; do
+                dnf install -y "$package" || echo "Unavailable manylinux package: $package"
+              done
+            elif command -v apk >/dev/null 2>&1; then
+              sed -i 's/^#\(.*\/community\)/\1/' /etc/apk/repositories
+              apk update
+              for package in boost-dev cmake flint-dev g++ gcc gmp-dev gsl-dev libffi-dev libpng-dev mpc1-dev mpfr-dev openblas-dev openssl-dev pari-dev pkgconf readline-dev zlib-dev; do
+                apk add "$package" || echo "Unavailable musllinux package: $package"
+              done
+            else
+              echo "Unsupported cibuildwheel Linux container"
+              exit 1
+            fi
         run: python -m cibuildwheel --output-dir wheelhouse
 
       - uses: actions/upload-artifact@v6
