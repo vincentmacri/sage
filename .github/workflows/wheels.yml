@@ -23,11 +23,15 @@ jobs:
 
       - name: Build wheels
         env:
+          CIBW_ENVIRONMENT_LINUX: |
+            PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:/usr/lib64/pkgconfig:/usr/share/pkgconfig:${PKG_CONFIG_PATH}"
           CIBW_BEFORE_ALL_LINUX: |
             if command -v dnf >/dev/null 2>&1; then
               dnf install -y epel-release
               dnf config-manager --set-enabled powertools 2>/dev/null || dnf config-manager --set-enabled crb 2>/dev/null || true
               dnf makecache
+              dnf install -y gmp-devel
+              pkg-config --modversion gmp
               for package in boost-devel cmake ecm-devel ecl ecl-devel fflas-ffpack-devel flint-devel gap-devel gcc-c++ gcc-gfortran givaro-devel glpk-devel gmp-devel gsl-devel libatomic_ops-devel libcurl-devel libffi-devel libmpc-devel libpng-devel linbox-devel lrcalc-devel m4ri-devel m4rie-devel mpfr-devel ntl-devel openblas-devel openssl-devel pari-devel pkgconf-pkg-config ppl-devel primesieve-devel qhull-devel readline-devel singular-devel suitesparse-devel symmetrica-devel zlib-devel; do
                 dnf install -y "$package" || echo "Unavailable manylinux package: $package"
               done
