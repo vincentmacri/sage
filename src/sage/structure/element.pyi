@@ -4,6 +4,9 @@ from typing import Any
 from sage.structure.sage_object import SageObject
 
 class Element(SageObject):
+
+    def __init__(self, parent) -> None: ...
+
     def is_zero(self) -> bool: ...
 
 
