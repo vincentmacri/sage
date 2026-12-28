@@ -33,7 +33,6 @@ on:
           - homebrew
           - docker
           - release
-          - types
       platform:
         description: Platform for build
         type: string
@@ -77,6 +76,9 @@ jobs:
       sage_repository: ${{ inputs.target == 'homebrew' && inputs.sage_repository || '' }}
       sage_ref: ${{ inputs.target == 'homebrew' && inputs.sage_ref || '' }}
 
+  types:
+    uses: ./.github/workflows/types.yml
+
   select:
     name: Select CI workflows
     runs-on: ubuntu-26.04
@@ -93,7 +95,6 @@ jobs:
       homebrew: ${{ steps.select.outputs.homebrew }}
       docker: ${{ steps.select.outputs.docker }}
       release: ${{ steps.select.outputs.release }}
-      types: ${{ steps.select.outputs.types }}
       publish_to_pypi: ${{ steps.select.outputs.publish_to_pypi }}
     steps:
       - uses: actions/checkout@v7

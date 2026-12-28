@@ -258,6 +258,8 @@ lint = ["flake8-rst-docstrings", "pycodestyle", "relint", "ruff"]
 test = ["coverage", "pytest"]
 
 [tool.ty]
+baseline = ".ty-baseline.json"
+
 [tool.ty.rules]
 # Existing failures
 # TODO: Fix those, and then remove the "ignore" rules below.
@@ -298,39 +300,19 @@ test = ["coverage", "pytest"]
 #     1 incompatible-property-override
 
 "import-not-found" = "ignore"
-"incompatible-attribute-override" = "ignore"
-"incompatible-method-override" = "ignore"
-"incompatible-mutable-override" = "ignore"
-"incompatible-property-override" = "ignore"
-"inconsistent-mro" = "ignore"
-"inconsistent-overload-implementation" = "ignore"
-"index-out-of-bounds" = "ignore"
+"incompatible-method-override" = "warn" # Real violations, would take some work to fix
 "invalid-argument-type" = "ignore"
-"invalid-assignment" = "ignore"
-"invalid-attribute-access" = "ignore"
-"invalid-explicit-return" = "ignore"
-"invalid-implicit-return" = "ignore"
-"invalid-implicit-return-in-function-with-stub-body" = "ignore"
-"invalid-parameter-default" = "ignore"
-"invalid-raise" = "ignore"
-"invalid-super-argument" = "ignore"
-"invalid-total-ordering" = "ignore"
-"invalid-type-arguments" = "ignore"
-"invalid-type-form" = "ignore"
-"lost-keyword-for-regular-parameter" = "ignore"
+"invalid-assignment" = "warn" # Requires new annotations to fix
 "missing-argument" = "ignore"
-"missing-attribute" = "ignore"
-"missing-module-member" = "ignore"
 "missing-union-attribute" = "ignore"
-"no-matching-overload" = "ignore"
+"missing-attribute" = "ignore"
+"missing-module-member" = "warn" # Flaky for optional Sage packages
 "not-callable" = "ignore"
-"not-iterable" = "ignore"
-"not-subscriptable" = "ignore"
-"parameter-already-assigned" = "ignore"
-"too-many-positional-arguments" = "ignore"
+"not-subscriptable" = "warn" # Requires new annotations to fix
+"too-many-positional-arguments" = "ignore" # Lots of missing/inaccurate .pyi files on core classes
 "unknown-argument" = "ignore"
-"unresolved-reference" = "ignore"
 "unsupported-operator" = "ignore"
+"unresolved-reference" = "ignore"
 
 [tool.ruff]
 # https://docs.astral.sh/ruff/configuration
