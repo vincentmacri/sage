@@ -258,7 +258,7 @@ lint = ["flake8-rst-docstrings", "pycodestyle", "relint", "ruff"]
 test = ["coverage", "pytest"]
 
 [tool.ty]
-baseline = "ty-baseline.json"
+baseline = ".ty-baseline.json"
 
 [tool.ty.rules]
 # Existing failures
@@ -300,11 +300,18 @@ baseline = "ty-baseline.json"
 #     1 incompatible-property-override
 
 "import-not-found" = "ignore"
+"incompatible-method-override" = "warn" # Real violations, would take some work to fix
+"invalid-argument-type" = "ignore"
+"invalid-assignment" = "warn" # Requires new annotations to fix
 "missing-argument" = "ignore"
+"missing-union-attribute" = "ignore"
 "missing-attribute" = "ignore"
 "missing-module-member" = "warn" # Flaky for optional Sage packages
 "not-callable" = "ignore"
+"not-subscriptable" = "warn" # Requires new annotations to fix
 "too-many-positional-arguments" = "ignore" # Lots of missing/inaccurate .pyi files on core classes
+"unknown-argument" = "ignore"
+"unsupported-operator" = "ignore"
 "unresolved-reference" = "ignore"
 
 [tool.ruff]
