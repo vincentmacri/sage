@@ -3,9 +3,6 @@ name: Static type check
 on:
   workflow_call:
 
-env:
-  PYTHON_VERSION: 3.15
-
 jobs:
   types:
     name: Type check
@@ -22,12 +19,14 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@v10.3.3
+        with:
+          python-version: 3.15
 
       # No need to build sagelib; we only need the libraries that sagelib imports
       - name: Install development dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libpari-dev pari-gp
+          sudo apt-get install --no-install-recommends -y libpari-dev pari-gp pari-doc libfplll-dev
 
       - name: Static code check with ty
         run: |
@@ -39,6 +38,7 @@ jobs:
         with:
           version: 1.1.332
           annotate: "errors"
+          python-path: ${{ github.workspace }}/.venv/bin/python
         env:
           # To avoid out of memory errors
           NODE_OPTIONS: --max-old-space-size=8192
